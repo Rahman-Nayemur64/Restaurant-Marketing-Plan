@@ -1,14 +1,14 @@
-create database online_restaurent_Management_System_Project
+CREATE DATABASE online_restaurent_Management_System_Project;
 
-create table Restaurent_manager(
+USE online_restaurent_Management_System_Project;
+SHOW TABLES;
 
-Manager_ID int,
-First_Name varchar(15),
-Last_Name varchar(15),
-Salary int
-
-primary key (Manager_ID)
-
+CREATE TABLE Restaurent_manager(
+    Manager_ID INT,
+    First_Name VARCHAR(15),
+    Last_Name VARCHAR(15),
+    Salary INT,
+    PRIMARY KEY (Manager_ID)
 );
 
 ---------- INSERT------------
@@ -18,16 +18,15 @@ insert into Restaurent_manager values
 ('2' , 'Akash' , 'Dash' , '2000'),
 ('3' , 'Fahad' , 'Prodhan' , '3000'),
 ('4' , 'Siam' , 'Mia' , '4000'),
-('5' , 'Naim' , 'Hosain' , '1000')
+('5' , 'Nayem' , 'Hosain' , '1000')
 
-select* from Restaurent_manager
-
+select* from Restaurent_manager;
 create table Restaurent_manager_Phone_Number(
 
 Manager_ID int,
-Phone_Number int
+Phone_Number VARCHAR(15),
 
-primary key (Phone_Number)
+primary key (Phone_Number),
 foreign key (Manager_ID) references Restaurent_manager (Manager_ID)
 );
 
@@ -53,9 +52,9 @@ create table Branch(
 Branch_ID int,
 Branch_Name varchar(15),
 Branch_Location varchar(20),
-Manager_ID int
+Manager_ID int,
 
-primary key (Branch_ID)
+primary key (Branch_ID),
 foreign key (Manager_ID) references Restaurent_manager (Manager_ID)
 
 );
@@ -74,9 +73,9 @@ select* from Branch
 create table Branch_Phone_Number(
 
 Branch_ID int,
-Phone_Number int
+Phone_Number int,
 
-primary key (Phone_Number)
+primary key (Phone_Number),
 foreign key (Branch_ID) references Branch (Branch_ID)
 );
 
@@ -103,9 +102,9 @@ Chef_Id int,
 Branch_ID int,
 First_Name varchar(15),
 Last_Name varchar(15),
-Salary int
+Salary int,
 
-primary key (Chef_Id)
+primary key (Chef_Id),
 foreign key (Branch_ID) references Branch (Branch_ID)
 );
 
@@ -138,9 +137,9 @@ select* from Chef
 create table Chef_Phone_Number(
 
 Chef_Id int,
-Phone_Number int
+Phone_Number int,
 
-primary key (Phone_Number)
+primary key (Phone_Number),
 foreign key (Chef_Id) references Chef (Chef_Id)
 );
 
@@ -179,7 +178,7 @@ create table Date(
 Chef_Id int,
 Branch_ID int,
 Joining_Date varchar(20),
-Resigning_Date varchar(20)
+Resigning_Date varchar(20),
 
 primary key ( Chef_Id, Branch_ID ),
 foreign key (Chef_Id) references Chef (Chef_Id),
@@ -216,7 +215,7 @@ create table Customer(
 Customer_ID int,
 First_Name varchar(15),
 Last_Name varchar(15),
-Customer_Location varchar(20)
+Customer_Location varchar(20),
 
 primary key(Customer_ID)
 );
@@ -236,9 +235,9 @@ select * from Customer
 create table Customer_Phone_Number(
 
 Customer_ID int,
-Phone_Number int
+Phone_Number int,
 
-primary key (Phone_Number)
+primary key (Phone_Number),
 foreign key (Customer_ID) references Customer (Customer_ID)
 );
 
@@ -262,7 +261,7 @@ create table Menu(
 
 Food_Id int,
 Food_Name varchar (20),
-Food_Type varchar (20)
+Food_Type varchar (20),
 
 primary key(Food_Id)
 );
@@ -288,7 +287,7 @@ create table Food_Availablity(
 
 Branch_ID int,
 Food_Id int,
-Food_Price int
+Food_Price int,
 
 primary key( Food_Id, Branch_ID ),
 foreign key (Branch_ID) references Branch (Branch_ID),
@@ -342,7 +341,7 @@ select * from Food_Availablity
 create table Food_Maker(
 
 Chef_Id int,
-Food_Id int
+Food_Id int,
 
 primary key( Food_Id, Chef_Id  ),
 foreign key (Chef_Id ) references Chef ( Chef_Id ),
@@ -410,7 +409,7 @@ create table Delivary_Man(
 Delivary_Man_ID int,
 First_Name varchar(15),
 Last_Name varchar(15),
-Salary int
+Salary int,
 
 primary key( Delivary_Man_ID  )
 );
@@ -431,9 +430,9 @@ select * from Delivary_Man
 create table Delivary_Man_Phone_Number(
 
 Delivary_Man_ID int,
-Phone_Number int
+Phone_Number int,
 
-primary key (Phone_Number)
+primary key (Phone_Number),
 foreign key (Delivary_Man_ID) references Delivary_Man (Delivary_Man_ID)
 );
 
@@ -459,7 +458,7 @@ create table Order_List(
 Order_ID int,
 Customer_ID int,
 Time varchar (20),
-Date varchar (20)
+Date varchar (20),
 
 primary key(Order_ID),
 foreign key (Customer_ID) references Customer (Customer_ID)
@@ -480,7 +479,7 @@ select * from  Order_List
 create table Order_Branch(
 
 Order_ID int,
-Branch_ID int
+Branch_ID int,
 
 
 primary key( Order_ID, Branch_ID),
@@ -507,7 +506,7 @@ select * from Order_Branch
 create table Order_Food(
 
 Order_ID int,
-Food_Id int
+Food_Id int,
 
 primary key( Order_ID, Food_Id),
 foreign key (Order_ID) references Order_List (Order_ID),
@@ -542,9 +541,9 @@ Order_ID int,
 Status varchar(10),
 Time varchar (20),
 Date varchar (20),
-Delivary_Man_ID int
+Delivary_Man_ID int,
 
-primary key( Payment_Id )
+primary key( Payment_Id ),
 foreign key (Order_ID) references Order_List (Order_ID),
 foreign key (Delivary_Man_ID) references Delivary_Man (Delivary_Man_ID)
 );
@@ -566,7 +565,7 @@ Food_Id int,
 Rating int,--  Here Ratintg is ( 0 to 10)
 Time varchar (20),
 Date varchar (20),
-comments varchar (100)
+comments varchar (100),
 
 primary key( Customer_ID, Branch_ID , Food_Id ),
 foreign key (Customer_ID) references Customer (Customer_ID),
@@ -590,3 +589,13 @@ insert into Review values
 ( '502' , '1' , '211' , '6' , '12:30-pm' , '6-7-2022' , 'It was average'),
 ( '502' , '2' , '208' , '10' , '8:30-pm' , '5-7-2022' , 'It was price worthy')
 
+
+SELECT Customer_ID, Order_Branch.Branch_ID, Branch_Name
+FROM Order_List, Order_Branch, Branch
+WHERE Order_List.Order_ID = Order_Branch.Order_ID
+AND Branch.Branch_ID = Order_Branch.Branch_ID;
+
+select Customer_ID, Order_Food.Food_ID, Food_Name, Food_Type from 
+Order_Food, Order_List, Menu
+where Order_Food.Order_ID = Order_List.Order_ID
+and Order_Food.Food_ID = Menu.Food_ID
